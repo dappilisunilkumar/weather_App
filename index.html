@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    *{
+        padding: 0%;
+        margin: 0%;
+        box-sizing: border-box;
+    }
+    #main{
+         display: grid;
+         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))
+    }
+    #main>div{
+        padding: 0.5rem;
+        /* border:  2px solid; */
+        margin: 10px;
+        border-radius: 3%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 1rem;
+        background-color: whitesmoke;
+        height: 80vh;
+    }
+    img{
+        
+        width: 200px;
+        text-align: center;
+    }
+    button{
+        border: none;
+        width: 40%;
+        height: 10%;
+        background-color: orange;
+        border-radius: 7%;
+       
+        
+    }
+</style>
+<body>
+
+
+    <script>
+    // let div = document.createElement("div");
+    // div.innerText = "hello there";
+    // document.body.appendChild(div);
+    // console.log(div);
+
+    // let unorde=document.createElement("ul");
+    // for(i=1;i<=3;i++){
+    //     let li=document.createElement("li")
+    //     li.innerText=i;
+    //     unorde.appendChild(li)
+    //     document.body.appendChild(unorde)
+    // }
+    // console.log(unorde);
+
+    // let table=document.createElement("table");
+    // table.border=1;
+    // let row=document.createElement("tr")
+    // for(i=1;i<=6;i++){
+    //     let column=document.createElement("td")
+    //    column.innerText=i;
+    //    row.appendChild(column)
+    // }
+    // table.appendChild(row)
+    // document.body.appendChild(table)
+    // console.log(table);
+    
+    // let div=document.createElement("div")
+    // let header=document.createElement("h1")
+    // let para=document.createElement("p")
+    //   header.innerText="Welcome to Hyderbad"
+    //   div.appendChild(header)
+    //   para.innerText="we are visite the hyderbad explore the city and beatufule place in hyderbad like chariminar, goalkonda, etc.......";
+    //   div.appendChild(para)
+    //   document.body.appendChild(div)
+    //   console.log(div);
+    //   
+    
+
+    // let div=document.createElement("div")
+
+    // let buttons=["Submit","Send me","Cancle","click"]
+  
+    // for(i=0;i<=buttons.length;i++){
+    //     let btn=document.createElement("button")
+    //     btn.innerText=buttons[i];
+    //     div.appendChild(btn)
+    // }
+    // document.body.appendChild(div)
+
+//  let table = document.createElement("table");
+//  table.border=1;
+//     for(let i = 1; i <= 6; i++){
+//         let tr = document.createElement("tr");
+//         for(let j = 1; j <= 6; j++){
+//             let td = document.createElement("td");
+//             td.innerText = "sunil" + i + " kumar" + j; 
+//             tr.appendChild(td);
+//         } 
+//         table.appendChild(tr);
+//     }
+//     document.body.appendChild(table);
+
+let cart = [];
+async function getData(){
+    try{
+        let res=await fetch("https://fakestoreapi.com/products")
+        if(!res.ok){
+            throw  new Error("Someting wrong")
+        }
+        let data= await res.json()
+        ShowData(data);
+        console.log(data);
+        
+    }catch (Error){
+    console.error(Error.message)
+    }   
+}
+
+ function ShowData(data){
+ let container =document.createElement("div")
+ container.id="main"
+ data.forEach(obj => {
+ let items=document.createElement("div")
+  let btn = document.createElement("button");
+    btn.innerText = "Add to Cart";
+
+    btn.addEventListener("click", () => {
+      addToCart(obj);
+    });
+ items.innerHTML = `
+    <img src=${obj.image}>
+      <h3>Price: ${obj.price}</h3>
+      <p>${obj.title}</p>
+      <p>${obj.category}</p>
+    
+    `
+     items.appendChild(btn);
+    container.appendChild(items) 
+ });
+
+ document.body.appendChild(container)
+
+}
+function addToCart(product) {
+  cart.push(product);
+  console.log("Added:", product.title);
+  console.log("Cart:", cart);
+}
+
+ getData ();
+    
+
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+body{
+    background-image: url("https://images.unsplash.com/photo-1516912481808-3406841bd33c?q=80&w=744&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+    background-repeat: no-repeat;
+   background-size: cover;
+   background-color: rgb(144, 235, 123);
+   backdrop-filter: blur(10px);
+}
+.container{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    height:100vh;
+}
+.items{
+  background-image: url("https://storage.needpix.com/rsynced_images/regen-wolken.jpg");
+    /* border: 1px solid red; */
+    width: 25%;
+    height: 70%;
+    padding: 0.5rem; 
+    background-color: rgb(42, 41, 41) transparent;
+    /* line-height: 3; */
+}
+
+input{
+  /* display: flex;
+  align-items: center; */
+  /* border: 2px solid #ffffff; */
+  border-radius: 30px;
+  padding: 5px 10px;
+  width: 300px;
+  height: 40px;
+  background: transparent;
+  color: whitesmoke;
+  font-size:1rem ;
+  background-color: black;
+  border: none;
+  background-size: cover;
+}
+img{
+ 
+ margin-top: 40px;
+}
+.p1{
+  padding-top: 20px;
+  color:black;
+  padding-left: 70px;
+  font-size: 2rem;
+  position: fixed;
+}
